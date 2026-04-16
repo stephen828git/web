@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户注册 - 故宫博物院</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gugong-red: #9f1a1b;
+      --gugong-dark: #7a0c0c;
+      --gold: #d1a861;
+      --paper-bg: #f7f4eb;
+      --serif-font: "Noto Serif SC", "SimSun", serif;
+      --sans-font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--sans-font); background: var(--paper-bg); color: #333; min-height: 100vh; display: flex; flex-direction: column; }
+    a { text-decoration: none; color: inherit; }
+
+    .top-bar { background: var(--gugong-red); color: rgba(255,255,255,0.8); padding: 8px 40px; font-size: 13px; display: flex; justify-content: space-between; }
+    .top-bar a { color: rgba(255,255,255,0.8); transition: color 0.3s; }
+    .top-bar a:hover { color: var(--gold); }
+
+    .header { background: #fff; border-bottom: 1px solid #e5dfcf; padding: 0 40px; height: 70px; display: flex; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 14px; }
+    .logo-icon { width: 38px; height: 38px; background: var(--gugong-red); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px; font-family: var(--serif-font); font-weight: 700; }
+    .logo-text { font-size: 20px; color: var(--gugong-red); font-family: var(--serif-font); font-weight: 700; letter-spacing: 3px; }
+
+    .page-hero { background: linear-gradient(135deg, #1a0a05 0%, #5a1510 50%, #9f1a1b 100%); padding: 50px 0; text-align: center; }
+    .page-hero h1 { color: var(--gold); font-size: 28px; font-family: var(--serif-font); letter-spacing: 6px; }
+    .page-hero p { color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 8px; letter-spacing: 2px; }
+
+    .main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 20px; }
+    .reg-card { background: #fff; width: 480px; border-radius: 4px; box-shadow: 0 8px 40px rgba(0,0,0,0.08); overflow: hidden; }
+    .reg-card-header { background: var(--gugong-red); padding: 25px 35px; }
+    .reg-card-header h2 { color: #fff; font-size: 20px; font-family: var(--serif-font); letter-spacing: 4px; }
+    .reg-card-header p { color: rgba(255,255,255,0.7); font-size: 12px; margin-top: 5px; }
+    .reg-card-body { padding: 35px; }
+    .form-group { margin-bottom: 22px; }
+    .form-group label { display: block; font-size: 14px; color: #555; margin-bottom: 8px; font-weight: 500; }
+    .form-group label .req { color: var(--gugong-red); }
+    .form-group input { width: 100%; padding: 12px 16px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; font-family: inherit; transition: border-color 0.3s; }
+    .form-group input:focus { outline: none; border-color: var(--gugong-red); box-shadow: 0 0 0 3px rgba(159,26,27,0.1); }
+    .form-group .hint { font-size: 12px; color: #999; margin-top: 5px; }
+    .btn-reg { width: 100%; padding: 14px; background: var(--gugong-red); color: #fff; border: none; border-radius: 4px; font-size: 16px; font-family: var(--serif-font); letter-spacing: 4px; cursor: pointer; transition: background 0.3s; }
+    .btn-reg:hover { background: var(--gugong-dark); }
+    .links { text-align: center; margin-top: 25px; font-size: 13px; color: #aaa; }
+    .links a { color: var(--gugong-red); }
+    .links a:hover { text-decoration: underline; }
+
+    .msg-box { padding: 12px 16px; border-radius: 4px; font-size: 13px; margin-bottom: 20px; display: none; text-align: center; }
+
+    .footer { background: #1a0a05; color: #666; text-align: center; padding: 25px; font-size: 12px; border-top: 3px solid var(--gold); }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index_static.html">← 返回首页</a>
+  <div><a href="login_static.html">登录</a></div>
+</div>
+
+<div class="header">
+  <a href="index_static.html" class="logo">
+    <div class="logo-icon">宫</div>
+    <div class="logo-text">故宫博物院</div>
+  </a>
+</div>
+
+<div class="page-hero">
+  <h1>用户注册</h1>
+  <p>USER REGISTRATION</p>
+</div>
+
+<div class="main">
+  <div class="reg-card">
+    <div class="reg-card-header">
+      <h2>注　　册</h2>
+      <p>创建您的专属账号</p>
+    </div>
+    <div class="reg-card-body">
+      <div class="msg-box" id="msgBox"></div>
+      <form id="regForm" onsubmit="return handleRegister()">
+        <div class="form-group">
+          <label><span class="req">*</span> 用户名</label>
+          <input type="text" id="username" placeholder="2-20位字母、数字或中文" required>
+          <div class="hint">2~20个字符</div>
+        </div>
+        <div class="form-group">
+          <label><span class="req">*</span> 密码</label>
+          <input type="password" id="password" placeholder="至少6位密码" required>
+          <div class="hint">至少6个字符</div>
+        </div>
+        <div class="form-group">
+          <label><span class="req">*</span> 确认密码</label>
+          <input type="password" id="password2" placeholder="再次输入密码" required>
+        </div>
+        <div class="form-group">
+          <label>邮箱（选填）</label>
+          <input type="email" id="email" placeholder="your@email.com">
+        </div>
+        <button type="submit" class="btn-reg">立即注册</button>
+      </form>
+      <div class="links">
+        已有账号？<a href="login_static.html">立即登录</a>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <a href="index_static.html">返回首页</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  故宫博物院 © 2026 · 纯静态展示版 · 课程作业仿制
+</div>
+
+<script>
+  // 初始化演示账号
+  if (!localStorage.getItem('dpm_users')) {
+    localStorage.setItem('dpm_users', JSON.stringify([{ username: 'admin', password: 'admin123' }]));
+  }
+
+  function handleRegister() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const password2 = document.getElementById('password2').value;
+    const msgBox = document.getElementById('msgBox');
+
+    function showError(msg) {
+      msgBox.style.display = 'block';
+      msgBox.style.background = '#fde8e8';
+      msgBox.style.borderColor = '#f5c6c6';
+      msgBox.style.color = '#c0392b';
+      msgBox.textContent = msg;
+    }
+
+    if (username.length < 2 || username.length > 20) { showError('用户名长度须在2~20个字符之间。'); return false; }
+    if (password.length < 6) { showError('密码至少6个字符。'); return false; }
+    if (password !== password2) { showError('两次输入的密码不一致。'); return false; }
+
+    const users = JSON.parse(localStorage.getItem('dpm_users') || '[]');
+    if (users.find(u => u.username === username)) {
+      showError('该用户名已被注册，请更换用户名。');
+      return false;
+    }
+
+    users.push({ username, password });
+    localStorage.setItem('dpm_users', JSON.stringify(users));
+
+    msgBox.style.display = 'block';
+    msgBox.style.background = '#d5f5e3';
+    msgBox.style.borderColor = '#abebc6';
+    msgBox.style.color = '#1e8449';
+    msgBox.textContent = '✅ 注册成功！3秒后跳转至登录页...';
+    document.getElementById('regForm').style.display = 'none';
+    setTimeout(() => { location.href = 'login_static.html'; }, 3000);
+    return false;
+  }
+</script>
+</body>
+</html>

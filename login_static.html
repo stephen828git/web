@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户登录 - 故宫博物院</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gugong-red: #9f1a1b;
+      --gugong-dark: #7a0c0c;
+      --gold: #d1a861;
+      --paper-bg: #f7f4eb;
+      --serif-font: "Noto Serif SC", "SimSun", serif;
+      --sans-font: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--sans-font); background: var(--paper-bg); color: #333; min-height: 100vh; display: flex; flex-direction: column; }
+    a { text-decoration: none; color: inherit; }
+
+    .top-bar { background: var(--gugong-red); color: rgba(255,255,255,0.8); padding: 8px 40px; font-size: 13px; display: flex; justify-content: space-between; }
+    .top-bar a { color: rgba(255,255,255,0.8); transition: color 0.3s; }
+    .top-bar a:hover { color: var(--gold); }
+
+    .header { background: #fff; border-bottom: 1px solid #e5dfcf; padding: 0 40px; height: 70px; display: flex; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 14px; }
+    .logo-icon { width: 38px; height: 38px; background: var(--gugong-red); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px; font-family: var(--serif-font); font-weight: 700; }
+    .logo-text { font-size: 20px; color: var(--gugong-red); font-family: var(--serif-font); font-weight: 700; letter-spacing: 3px; }
+
+    .page-hero { background: linear-gradient(135deg, #1a0a05 0%, #5a1510 50%, #9f1a1b 100%); padding: 50px 0; text-align: center; }
+    .page-hero h1 { color: var(--gold); font-size: 28px; font-family: var(--serif-font); letter-spacing: 6px; }
+    .page-hero p { color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 8px; letter-spacing: 2px; }
+
+    .main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 20px; }
+    .login-card { background: #fff; width: 440px; border-radius: 4px; box-shadow: 0 8px 40px rgba(0,0,0,0.08); overflow: hidden; }
+    .login-card-header { background: var(--gugong-red); padding: 25px 35px; }
+    .login-card-header h2 { color: #fff; font-size: 20px; font-family: var(--serif-font); letter-spacing: 4px; }
+    .login-card-header p { color: rgba(255,255,255,0.7); font-size: 12px; margin-top: 5px; }
+    .login-card-body { padding: 35px; }
+    .form-group { margin-bottom: 22px; }
+    .form-group label { display: block; font-size: 14px; color: #555; margin-bottom: 8px; font-weight: 500; }
+    .form-group input { width: 100%; padding: 12px 16px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; font-family: inherit; transition: border-color 0.3s; }
+    .form-group input:focus { outline: none; border-color: var(--gugong-red); box-shadow: 0 0 0 3px rgba(159,26,27,0.1); }
+    .vcode-row { display: flex; gap: 12px; }
+    .vcode-row input { flex: 1; }
+    .vcode-img { height: 44px; width: 100px; background: linear-gradient(135deg, #e8dcc8, #d5c9b0); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--gugong-red); font-size: 18px; font-weight: 700; letter-spacing: 4px; font-family: monospace; cursor: pointer; border: 1px solid #ccc; user-select: none; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--gugong-red); }
+    .check-row label { font-size: 13px; color: #888; cursor: pointer; }
+    .btn-login { width: 100%; padding: 14px; background: var(--gugong-red); color: #fff; border: none; border-radius: 4px; font-size: 16px; font-family: var(--serif-font); letter-spacing: 4px; cursor: pointer; transition: background 0.3s; }
+    .btn-login:hover { background: var(--gugong-dark); }
+    .links { text-align: center; margin-top: 25px; font-size: 13px; color: #aaa; }
+    .links a { color: var(--gugong-red); }
+    .links a:hover { text-decoration: underline; }
+
+    .msg-box { background: #d5f5e3; border: 1px solid #abebc6; color: #1e8449; padding: 12px 16px; border-radius: 4px; font-size: 13px; margin-bottom: 20px; display: none; text-align: center; }
+
+    .footer { background: #1a0a05; color: #666; text-align: center; padding: 25px; font-size: 12px; border-top: 3px solid var(--gold); }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index_static.html">← 返回首页</a>
+  <div><a href="register_static.html">注册账号</a></div>
+</div>
+
+<div class="header">
+  <a href="index_static.html" class="logo">
+    <div class="logo-icon">宫</div>
+    <div class="logo-text">故宫博物院</div>
+  </a>
+</div>
+
+<div class="page-hero">
+  <h1>用户登录</h1>
+  <p>USER LOGIN</p>
+</div>
+
+<div class="main">
+  <div class="login-card">
+    <div class="login-card-header">
+      <h2>登　　录</h2>
+      <p>请输入您的账号信息</p>
+    </div>
+    <div class="login-card-body">
+      <div class="msg-box" id="msgBox"></div>
+      <form id="loginForm" onsubmit="return handleLogin()">
+        <div class="form-group">
+          <label>用户名</label>
+          <input type="text" id="username" placeholder="请输入用户名" required>
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <input type="password" id="password" placeholder="请输入密码" required>
+        </div>
+        <div class="form-group">
+          <label>验证码</label>
+          <div class="vcode-row">
+            <input type="text" id="vcode" placeholder="请输入验证码" maxlength="4" required>
+            <div class="vcode-img" id="vcodeImg" onclick="refreshVcode()" title="点击刷新验证码"></div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="remember">
+          <label for="remember">记住我（7天内自动登录）</label>
+        </div>
+        <button type="submit" class="btn-login">登　　录</button>
+      </form>
+      <div class="links">
+        还没有账号？<a href="register_static.html">立即注册</a>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <a href="index_static.html">返回首页</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  故宫博物院 © 2026 · 纯静态展示版 · 课程作业仿制
+</div>
+
+<script>
+  let currentVcode = '';
+  function generateVcode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    return code;
+  }
+  function refreshVcode() {
+    currentVcode = generateVcode();
+    document.getElementById('vcodeImg').textContent = currentVcode;
+  }
+  refreshVcode();
+
+  // 预置演示账号
+  const demoUsers = JSON.parse(localStorage.getItem('dpm_users') || '[]');
+  if (demoUsers.length === 0) {
+    demoUsers.push({ username: 'admin', password: 'admin123' });
+    localStorage.setItem('dpm_users', JSON.stringify(demoUsers));
+  }
+
+  function handleLogin() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const vcode = document.getElementById('vcode').value.trim().toUpperCase();
+    const msgBox = document.getElementById('msgBox');
+
+    if (vcode !== currentVcode) {
+      msgBox.style.display = 'block';
+      msgBox.style.background = '#fde8e8';
+      msgBox.style.borderColor = '#f5c6c6';
+      msgBox.style.color = '#c0392b';
+      msgBox.textContent = '验证码错误，请重新输入。';
+      refreshVcode();
+      return false;
+    }
+
+    const users = JSON.parse(localStorage.getItem('dpm_users') || '[]');
+    const found = users.find(u => u.username === username && u.password === password);
+
+    if (found) {
+      localStorage.setItem('dpm_login', username);
+      msgBox.style.display = 'block';
+      msgBox.style.background = '#d5f5e3';
+      msgBox.style.borderColor = '#abebc6';
+      msgBox.style.color = '#1e8449';
+      msgBox.textContent = '✅ 登录成功！正在跳转首页...';
+      setTimeout(() => { location.href = 'index_static.html'; }, 1500);
+    } else {
+      msgBox.style.display = 'block';
+      msgBox.style.background = '#fde8e8';
+      msgBox.style.borderColor = '#f5c6c6';
+      msgBox.style.color = '#c0392b';
+      msgBox.textContent = '用户名或密码错误。（演示账号：admin / admin123）';
+      refreshVcode();
+    }
+    return false;
+  }
+</script>
+</body>
+</html>
